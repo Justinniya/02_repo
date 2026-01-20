@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSCHS Affordable Housing Redevelopment | Blueprint</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1B2B3A;
+            --gold: #D4AF37;
+            --soft-white: #F8F9FA;
+            --steel: #5A6C7D;
+            --blueprint: #2A4A6F;
+            --ice: #E8EEF2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--soft-white);
+            color: var(--navy);
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(0deg, transparent 95%, var(--ice) 95%),
+                linear-gradient(90deg, transparent 95%, var(--ice) 95%);
+            background-size: 40px 40px;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(248, 249, 250, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--ice);
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .brand-icon::before,
+        .brand-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--gold);
+        }
+        
+        .brand-icon::before {
+            width: 20px;
+            height: 2px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .brand-icon::after {
+            width: 2px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .brand-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blueprint) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px);
+            background-size: 80px 80px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--soft-white);
+        }
+        
+        .project-code {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.7s forwards;
+        }
+        
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.9s forwards;
+        }
+        
+        .metric {
+            border-left: 2px solid var(--gold);
+            padding-left: 1.5rem;
+            text-align: left;
+        }
+        
+        .metric-value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+        
+        .section {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-header {
+            margin-bottom: 5rem;
+        }
+        
+        .section-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .section-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--navy);
+            max-width: 800px;
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        
+        .story-image-box {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(27, 43, 58, 0.15);
+        }
+        
+        .story-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .story-image-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(27, 43, 58, 0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--steel);
+        }
+        
+        .story-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .story-highlight {
+            background: var(--ice);
+            padding: 3rem;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .highlight-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .highlight-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--navy);
+            font-style: italic;
+        }
+        
+        .blueprint-section {
+            background: var(--navy);
+            color: var(--soft-white);
+            padding: 8rem 4rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .blueprint-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(212, 175, 55, 0.05) 10px, rgba(212, 175, 55, 0.05) 11px),
+                repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(212, 175, 55, 0.05) 10px, rgba(212, 175, 55, 0.05) 11px);
+            background-size: 40px 40px;
+        }
+        
+        .blueprint-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .blueprint-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .blueprint-header h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+        
+        .blueprint-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .objective {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .objective:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .objective::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s ease;
+        }
+        
+        .objective:hover::before {
+            height: 100%;
+        }
+        
+        .objective-num {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+        
+        .objective h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        
+        .objective p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+        
+        .timeline-section {
+            background: var(--ice);
+            padding: 8rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--steel) 100%);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-event {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .timeline-event:nth-child(even) .event-content {
+            order: 2;
+        }
+        
+        .timeline-event:nth-child(even) .event-year {
+            order: 1;
+            text-align: left;
+        }
+        
+        .event-year {
+            text-align: right;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .year-display {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+        
+        .event-year::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid var(--soft-white);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-event:nth-child(odd) .event-year::after {
+            right: -54px;
+        }
+        
+        .timeline-event:nth-child(even) .event-year::after {
+            left: -54px;
+        }
+        
+        .event-content {
+            padding: 2rem;
+            background: white;
+            border-left: 3px solid var(--gold);
+        }
+        
+        .event-content h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .event-content p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--steel);
+        }
+        
+        .impact-section {
+            padding: 8rem 4rem;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .impact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+        
+        .impact-card {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blueprint) 100%);
+            padding: 4rem;
+            color: var(--soft-white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+        
+        .impact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        
+        .impact-card h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+        
+        .impact-card p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            background: var(--gold);
+            padding: 6rem 4rem;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: var(--blueprint);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            background: var(--navy);
+            color: var(--soft-white);
+            padding: 3rem 4rem;
+            text-align: center;
+        }
+        
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Section Styles */
+        .contact-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blueprint) 100%);
+            padding: 8rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px);
+            background-size: 80px 80px;
+        }
+        
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .contact-header .section-number {
+            color: var(--gold);
+        }
+        
+        .contact-header .section-number::after {
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        
+        .contact-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            color: var(--soft-white);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+        
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: var(--soft-white);
+            opacity: 0.85;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .contact-card h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--soft-white);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card p {
+            font-size: 0.95rem;
+            color: var(--soft-white);
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+        
+        .contact-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-card a:hover {
+            opacity: 0.8;
+        }
+        
+        .contact-cta {
+            text-align: center;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 4rem;
+            border: 2px solid var(--gold);
+        }
+        
+        .contact-cta h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            color: var(--soft-white);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-cta p {
+            font-size: 1.1rem;
+            color: var(--soft-white);
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-button:hover {
+            background: var(--soft-white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Enhanced Footer Styles */
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(248, 249, 250, 0.1);
+        }
+        
+        .footer-about h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--soft-white);
+        }
+        
+        .footer-about p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(248, 249, 250, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--soft-white);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--soft-white);
+            opacity: 0.7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        
+        /* Donation Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInModal 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal {
+            background: var(--soft-white);
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--steel);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: var(--gold);
+        }
+        
+        .modal-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-subtitle {
+            font-size: 1rem;
+            color: var(--steel);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .donation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-input,
+        .form-select {
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--ice);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .amount-btn {
+            padding: 0.9rem;
+            border: 2px solid var(--ice);
+            background: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .amount-btn:hover,
+        .amount-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+        
+        .submit-btn {
+            padding: 1.2rem;
+            background: var(--navy);
+            color: white;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .story-content,
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-event {
+                grid-template-columns: 1fr;
+                padding-left: 60px;
+            }
+            
+            .timeline-event:nth-child(even) .event-content {
+                order: 1;
+            }
+            
+            .event-year {
+                text-align: left !important;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span class="brand-text">LSCHS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#project">Project</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="project-code">PROJECT LSCHS-2024</div>
+                <h1>Architectural<br>Transformation</h1>
+                <p class="hero-subtitle">A precision-engineered approach to affordable housing redevelopment in North Vancouver's District, rebuilding with enhanced safety, sustainability, and community focus.</p>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <span class="metric-value">84</span>
+                        <span class="metric-label">Residential Units</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">6</span>
+                        <span class="metric-label">Floor Levels</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">100%</span>
+                        <span class="metric-label">Affordable</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">LEED</span>
+                        <span class="metric-label">Gold Target</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="project">
+            <div class="section-header">
+                <div class="section-number">01 — THE PROJECT</div>
+                <h2 class="section-title">From Tragedy to Transformation</h2>
+            </div>
+            <div class="story-content">
+                <div class="story-image-box">
+                    <img src="building-image.png" alt="LSCHS Building Opening Ceremony">
+                </div>
+                <div class="story-text">
+                    <p>The complete loss of our 3-story, 84-unit apartment building to fire marked a devastating moment for our community. Families were displaced, homes were destroyed, and a critical piece of North Vancouver's affordable housing infrastructure was reduced to ashes.</p>
+                    <p>However, this tragedy also presented an unprecedented opportunity to rethink, redesign, and rebuild—not just to restore what was lost, but to create something far more impactful for future generations.</p>
+                    <p>Our redevelopment project represents a commitment to excellence in affordable housing, incorporating modern building standards, enhanced safety protocols, and sustainable design principles that will serve our community for decades to come.</p>
+                </div>
+            </div>
+            <div class="story-content" style="margin-top: 5rem;">
+                <div class="story-text">
+                    <div class="highlight-label">Our Vision</div>
+                    <p class="highlight-text">"Rather than simply replacing what was lost, we're creating a landmark development that serves as a model for sustainable, community-focused residential construction."</p>
+                    <p style="margin-top: 2rem; font-size: 1.05rem; line-height: 1.8;">Our new 6-story building will feature modern architectural design, enhanced safety systems, and sustainable construction that benefits both residents and the environment for generations to come.</p>
+                </div>
+                <div class="story-image-box">
+                    <img src="building-rendering.png" alt="6-Story Building Architectural Rendering">
+                </div>
+            </div>
+        </section>
+
+        <section class="blueprint-section" id="vision">
+            <div class="blueprint-container">
+                <div class="blueprint-header">
+                    <h2>Core Objectives</h2>
+                    <p class="blueprint-subtitle">Six foundational principles guiding every aspect of this redevelopment</p>
+                </div>
+                <div class="objectives-grid">
+                    <div class="objective">
+                        <div class="objective-num">01</div>
+                        <h3>84 Affordable Units</h3>
+                        <p>Construct a modern 6-story building maintaining 100% affordability for low-income households, ensuring housing accessibility for those who need it most.</p>
+                    </div>
+                    <div class="objective">
+                        <div class="objective-num">02</div>
+                        <h3>LEED Gold Certification</h3>
+                        <p>Achieve green building excellence through energy-efficient design, sustainable materials, and reduced operational costs for long-term environmental and economic benefits.</p>
+                    </div>
+                    <div class="objective">
+                        <div class="objective-num">03</div>
+                        <h3>Enhanced Fire Safety</h3>
+                        <p>Incorporate state-of-the-art safety systems and modern building codes to ensure the protection and security of all residents.</p>
+                    </div>
+                    <div class="objective">
+                        <div class="objective-num">04</div>
+                        <h3>Community Spaces</h3>
+                        <p>Design gathering areas and amenities that foster connection, support, and a sense of belonging among residents.</p>
+                    </div>
+                    <div class="objective">
+                        <div class="objective-num">05</div>
+                        <h3>Universal Accessibility</h3>
+                        <p>Integrate accessible design features throughout to accommodate residents with disabilities and ensure inclusive living environments.</p>
+                    </div>
+                    <div class="objective">
+                        <div class="objective-num">06</div>
+                        <h3>Q1 2027 Occupancy</h3>
+                        <p>Complete construction on schedule to restore housing for displaced residents and serve the critical need in North Vancouver.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-section" id="timeline">
+            <div class="timeline-wrapper">
+                <div class="section-header">
+                    <div class="section-number">03 — DEVELOPMENT ROADMAP</div>
+                    <h2 class="section-title">Project Timeline</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-event">
+                        <div class="event-year">
+                            <div class="year-display">2024</div>
+                        </div>
+                        <div class="event-content">
+                            <h3>Planning & Design Phase</h3>
+                            <p>Comprehensive architectural planning, permit acquisition, community engagement, and design finalization incorporating modern standards and resident feedback.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-year">
+                            <div class="year-display">2025</div>
+                        </div>
+                        <div class="event-content">
+                            <h3>Foundation & Infrastructure</h3>
+                            <p>Site preparation, foundation construction, and establishment of core building systems to support the six-story structure.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-year">
+                            <div class="year-display">2026</div>
+                        </div>
+                        <div class="event-content">
+                            <h3>Vertical Construction</h3>
+                            <p>Progressive building of all six floors, installation of safety systems, and interior finishing work across 84 residential units.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-year">
+                            <div class="year-display">2027</div>
+                        </div>
+                        <div class="event-content">
+                            <h3>Completion & Occupancy</h3>
+                            <p>Final inspections, LEED certification process, and resident move-in scheduled for Q1 2027.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="impact-section" id="impact">
+            <div class="section-header">
+                <div class="section-number">04 — COMMUNITY IMPACT</div>
+                <h2 class="section-title">Beyond Housing</h2>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">↑</div>
+                    <h3>Maximized Land Use</h3>
+                    <p>By expanding from 3 to 6 stories, we're doubling the building's vertical efficiency while maintaining the same footprint, demonstrating responsible urban development and land stewardship.</p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">○</div>
+                    <h3>Sustainable Operations</h3>
+                    <p>Energy-efficient design reduces long-term costs for residents and environmental impact, creating a model for sustainable affordable housing development.</p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">+</div>
+                    <h3>Local Employment</h3>
+                    <p>Construction and ongoing operations create job opportunities for North Vancouver residents, strengthening our local economy and community bonds.</p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">◊</div>
+                    <h3>Service Integration</h3>
+                    <p>On-site supportive services space and partnerships with local organizations ensure residents have access to resources that support their wellbeing and success.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="contact-container">
+                <div class="contact-header">
+                    <div class="section-number">05 — GET IN TOUCH</div>
+                    <h2 class="contact-title">Contact Us</h2>
+                    <p class="contact-subtitle">Connect with our team to learn more about the project or explore partnership opportunities</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Visit Us</h3>
+                        <p>123 Main Street<br>North Vancouver, BC<br>V7M 1B6, Canada</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email Us</h3>
+                        <p>General: <a href="mailto:info@lschs.org">info@lschs.org</a></p>
+                        <p>Donations: <a href="mailto:donate@lschs.org">donate@lschs.org</a></p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call Us</h3>
+                        <p>Office: <a href="tel:+16045551234">(604) 555-1234</a></p>
+                        <p>Fax: (604) 555-1235</p>
+                        <p>Mon-Fri: 9AM - 5PM PST</p>
+                    </div>
+                </div>
+                
+                <div class="contact-cta">
+                    <h3>Schedule a Site Visit</h3>
+                    <p>Interested in seeing the project site? Contact us to arrange a guided tour.</p>
+                    <a href="mailto:info@lschs.org?subject=Site Visit Request" class="contact-button">Request a Tour</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="support">
+            <div class="cta-content">
+                <h2>Support This Vision</h2>
+                <p>Help us transform this tragedy into opportunity. Your support makes dignified, sustainable, affordable housing a reality for families in our community.</p>
+                <a href="#" class="cta-button" id="donateBtn">Donate Now</a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>LSCHS</h3>
+                    <p>The LSCHS Affordable Housing Redevelopment project represents our commitment to creating sustainable, dignified housing solutions for low-income families in North Vancouver.</p>
+                    <p>Precision-engineered. Community-focused. Built to last.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">f</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#project">The Project</a></li>
+                        <li><a href="#vision">Vision & Goals</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Project Updates</a></li>
+                        <li><a href="#">Annual Reports</a></li>
+                        <li><a href="#">Media Kit</a></li>
+                        <li><a href="#">Community Partners</a></li>
+                        <li><a href="#">Volunteer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Donation Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 LSCHS Affordable Housing Redevelopment. All rights reserved. | Charitable Registration #: 123456789RR0001</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="modal-overlay" id="donationModal">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 class="modal-title">Support Our Mission</h2>
+            <p class="modal-subtitle">Your generous donation helps us create affordable, sustainable housing for families in need.</p>
+            
+            <form class="donation-form" id="donationForm">
+                <div class="form-group">
+                    <label class="form-label">Donation Amount</label>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn" data-amount="50">$50</button>
+                        <button type="button" class="amount-btn" data-amount="100">$100</button>
+                        <button type="button" class="amount-btn" data-amount="250">$250</button>
+                        <button type="button" class="amount-btn" data-amount="500">$500</button>
+                        <button type="button" class="amount-btn" data-amount="1000">$1,000</button>
+                        <button type="button" class="amount-btn" data-amount="other">Other</button>
+                    </div>
+                    <input type="number" class="form-input" id="customAmount" placeholder="Enter custom amount" min="1" style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="donorName">Full Name *</label>
+                    <input type="text" class="form-input" id="donorName" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="donorEmail">Email Address *</label>
+                    <input type="email" class="form-input" id="donorEmail" required placeholder="john@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="donorPhone">Phone Number</label>
+                    <input type="tel" class="form-input" id="donorPhone" placeholder="(555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="donationType">Donation Type</label>
+                    <select class="form-select" id="donationType">
+                        <option value="one-time">One-Time Donation</option>
+                        <option value="monthly">Monthly Recurring</option>
+                        <option value="annual">Annual Recurring</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="message">Message (Optional)</label>
+                    <input type="text" class="form-input" id="message" placeholder="Leave a message of support">
+                </div>
+                
+                <button type="submit" class="submit-btn">Complete Donation</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Donation Modal Functionality
+        const donateBtn = document.getElementById('donateBtn');
+        const modal = document.getElementById('donationModal');
+        const closeModal = document.getElementById('closeModal');
+        const amountBtns = document.querySelectorAll('.amount-btn');
+        const customAmountInput = document.getElementById('customAmount');
+        const donationForm = document.getElementById('donationForm');
+        
+        let selectedAmount = null;
+        
+        // Open modal
+        donateBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Amount button selection
+        amountBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                amountBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const amount = btn.dataset.amount;
+                if (amount === 'other') {
+                    customAmountInput.style.display = 'block';
+                    customAmountInput.focus();
+                    selectedAmount = null;
+                } else {
+                    customAmountInput.style.display = 'none';
+                    selectedAmount = amount;
+                }
+            });
+        });
+        
+        // Custom amount input
+        customAmountInput.addEventListener('input', () => {
+            selectedAmount = customAmountInput.value;
+        });
+        
+        // Form submission
+        donationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                amount: selectedAmount || customAmountInput.value,
+                name: document.getElementById('donorName').value,
+                email: document.getElementById('donorEmail').value,
+                phone: document.getElementById('donorPhone').value,
+                type: document.getElementById('donationType').value,
+                message: document.getElementById('message').value
+            };
+            
+            console.log('Donation submitted:', formData);
+            
+            alert(`Thank you for your generous donation of $${formData.amount}! We will contact you at ${formData.email} with next steps.`);
+            
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            donationForm.reset();
+            amountBtns.forEach(b => b.classList.remove('active'));
+            customAmountInput.style.display = 'none';
+            selectedAmount = null;
+        });
+    </script>
+</body>
+</html>
